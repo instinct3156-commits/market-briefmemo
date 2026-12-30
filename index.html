@@ -2,428 +2,395 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>朝の相場ブリーフィング 2026/12/30</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>モーニング・マーケットブリーフ 2026/12/31</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <style>
   :root{
-    --bg:#0f1115;
-    --card:#1a1d24;
-    --card2:#20242d;
-    --border:#2c313c;
-    --text:#f0f1f3;
-    --sub:#9aa1ad;
-    --up:#ff5252;      /* 日本の慣例: 上昇=赤 */
-    --down:#4da6ff;    /* 下落=青 */
-    --flat:#b0b6c0;
-    --accent:#ffb020;
-    --accent2:#6ee7b7;
-    --star:#ffcf4d;
+    --bg:#0f1420; --card:#1a2235; --card2:#161d2c; --border:#2a3550;
+    --text:#eef1f7; --sub:#9aa7c2; --accent:#4f8cff;
+    --up:#ff5c5c; --down:#3ec97a; --flat:#c9c9c9;
+    --badge-bear:#ff5c5c; --badge-bull:#3ec97a; --badge-mid:#e6b64c;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f4f6fb; --card:#ffffff; --card2:#eef1f8; --border:#dbe1ee;
+      --text:#1b2333; --sub:#5b6577; --accent:#2f6fe0;
+    }
   }
   *{box-sizing:border-box;}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,-apple-system,sans-serif;
-    font-size:17px;
-    line-height:1.55;
-    padding-bottom:40px;
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Hiragino Sans","Noto Sans JP",system-ui,-apple-system,sans-serif;
+    line-height:1.6; font-size:17px; padding-bottom:40px;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:0 14px;}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px;}
   header{
-    padding:22px 14px 18px;
-    background:linear-gradient(160deg,#1c2130,#101319);
-    border-bottom:1px solid var(--border);
-    position:sticky;top:0;z-index:10;
+    padding:22px 16px 18px; background:linear-gradient(135deg,#1b2a4d,#0f1420);
+    color:#fff; border-bottom:1px solid var(--border);
   }
-  header .date{font-size:15px;color:var(--sub);}
-  header h1{margin:4px 0 10px;font-size:22px;letter-spacing:.02em;}
-  .badge-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  header .wrap{max-width:720px;}
+  .date-line{font-size:15px; opacity:.85; margin-bottom:4px;}
+  .title{font-size:22px; font-weight:700; margin:4px 0 12px;}
   .badge{
-    display:inline-block;padding:8px 16px;border-radius:999px;
-    font-weight:700;font-size:16px;letter-spacing:.03em;
+    display:inline-block; padding:8px 16px; border-radius:20px; font-weight:700;
+    font-size:16px; color:#0f1420; background:var(--badge-mid);
   }
-  .badge.strong-bull{background:#ff5252;color:#1a0505;}
-  .badge.bull{background:#ff8a65;color:#1a0a05;}
-  .badge.neutral{background:#ffb020;color:#1a1305;}
-  .badge.bear{background:#4da6ff;color:#051320;}
-  .badge.strong-bear{background:#2979ff;color:#eaf2ff;}
-  .updated{font-size:13px;color:var(--sub);}
-
-  section{margin:22px 0;}
-  h2{
-    font-size:16px;margin:0 0 10px;color:var(--accent2);
-    display:flex;align-items:center;gap:6px;
-    border-left:4px solid var(--accent2);padding-left:10px;
-  }
+  .badge.bear{background:var(--badge-bear); color:#fff;}
+  .badge.bull{background:var(--badge-bull); color:#0f1420;}
+  section{margin-top:18px;}
   .card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:14px;padding:16px;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:16px; margin-bottom:12px;
   }
-  .lead{
-    background:var(--card2);border:1px solid var(--border);
-    border-radius:14px;padding:16px;
+  h2{
+    font-size:16px; margin:0 0 10px; display:flex; align-items:center; gap:6px;
+    color:var(--accent); letter-spacing:.02em;
   }
-  .lead ul{margin:0;padding-left:1.2em;}
-  .lead li{margin:6px 0;}
-  .lead .reasons{margin-top:12px;font-size:14px;color:var(--sub);}
-  .lead .reasons li{margin:4px 0;}
-
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  h2 .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:24px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:13px; flex-shrink:0;
+  }
+  .lead-list{margin:0 0 10px; padding-left:1.2em;}
+  .lead-list li{margin-bottom:6px;}
+  .reason-list{margin:8px 0 0; padding-left:1.2em; font-size:15px; color:var(--sub);}
+  .reason-list li{margin-bottom:6px;}
+  .tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .tile{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:12px;padding:12px;
+    background:var(--card2); border:1px solid var(--border); border-radius:12px;
+    padding:12px;
   }
-  .tile .label{font-size:13px;color:var(--sub);}
-  .tile .value{font-size:20px;font-weight:700;margin-top:3px;}
-  .tile .chg{font-size:14px;margin-top:2px;font-weight:600;}
-  .up{color:var(--up);}
-  .down{color:var(--down);}
-  .flat{color:var(--flat);}
-  .note-inline{font-size:11px;color:var(--sub);display:block;margin-top:3px;}
-
-  table{width:100%;border-collapse:collapse;font-size:14px;}
-  th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
-  th{color:var(--sub);font-weight:600;font-size:13px;}
-  tr:last-child td{border-bottom:none;}
-  .stars{color:var(--star);letter-spacing:1px;white-space:nowrap;}
-
-  .news-item{padding:10px 0;border-bottom:1px solid var(--border);}
-  .news-item:last-child{border-bottom:none;}
-  .news-item .src{font-size:12px;color:var(--sub);}
-  .news-item a{color:var(--accent2);text-decoration:none;}
-
-  .chip{
-    display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
-    background:#2c313c;color:var(--sub);margin-left:6px;
+  .tile .name{font-size:13px; color:var(--sub); margin-bottom:4px;}
+  .tile .val{font-size:19px; font-weight:700;}
+  .tile .chg{font-size:14px; font-weight:600; margin-top:2px;}
+  .chg.up{color:var(--up);}
+  .chg.down{color:var(--down);}
+  .chg.flat{color:var(--flat);}
+  .chg.na{color:var(--sub); font-weight:400; font-size:13px;}
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th,td{padding:8px 6px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top;}
+  th{color:var(--sub); font-weight:600; font-size:13px;}
+  td.num{text-align:right; white-space:nowrap;}
+  .news-item{margin-bottom:12px; padding-bottom:10px; border-bottom:1px dashed var(--border);}
+  .news-item:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .news-item .src{font-size:12.5px; color:var(--sub);}
+  .news-item .src a{color:var(--accent); text-decoration:none;}
+  .stars{color:#e6b64c; letter-spacing:1px;}
+  .tag{
+    display:inline-block; font-size:11.5px; padding:2px 8px; border-radius:10px;
+    background:var(--card2); color:var(--sub); border:1px solid var(--border); margin-left:4px;
   }
-  .unavailable{color:var(--sub);font-style:normal;}
-
-  .tmf-card{
-    background:linear-gradient(160deg,#20242d,#161920);
-    border:1px solid var(--border);border-radius:16px;padding:18px;
+  .na-note{color:var(--sub); font-size:13.5px;}
+  .job-box{display:flex; flex-direction:column; gap:10px;}
+  .job-row{display:flex; justify-content:space-between; gap:8px; font-size:15px;}
+  .job-row b{font-size:16px;}
+  .chart-wrap{position:relative; height:220px; margin-top:4px;}
+  .tmf-card{border:2px solid var(--accent);}
+  .tmf-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;}
+  .risk-note{
+    background:rgba(255,92,92,.12); border:1px solid var(--badge-bear); border-radius:10px;
+    padding:10px 12px; font-size:14px; margin-top:8px;
   }
-  .tmf-card h2{border-color:var(--accent);color:var(--accent);}
-  .tmf-price{font-size:28px;font-weight:800;}
-  .tmf-risk{
-    margin-top:12px;background:#2a1414;border:1px solid #5a2323;
-    border-radius:10px;padding:10px 12px;font-size:13px;color:#ffb3b3;
+  footer{
+    margin-top:24px; padding:16px; font-size:13px; color:var(--sub);
+    border-top:1px solid var(--border);
   }
-
-  .disclaimer{
-    background:#15171c;border:1px dashed var(--border);
-    border-radius:12px;padding:14px;font-size:12.5px;color:var(--sub);
-  }
-  .disclaimer .sources{margin-top:10px;font-size:11.5px;}
-  .disclaimer .sources a{color:#7d8697;}
-  canvas{max-width:100%;}
-  .chart-wrap{margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;}
-  .geo-note{
-    background:#1f1a12;border:1px solid #4a3a1a;border-radius:10px;
-    padding:10px 12px;font-size:13px;color:#ffd58a;margin-top:10px;
-  }
+  footer .src-list{padding-left:1.1em; margin:8px 0;}
+  footer .src-list li{margin-bottom:4px; word-break:break-all;}
+  footer a{color:var(--accent);}
+  .updated{font-size:12.5px; color:var(--sub); text-align:right; margin-top:-6px; margin-bottom:10px;}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="date">2026年12月30日(水) JST ・ 東証「大納会」</div>
-  <h1>朝の相場ブリーフィング</h1>
-  <div class="badge-row">
-    <span class="badge neutral">地合い: 中立</span>
-    <span class="updated">作成: 12/30 07:15 JST</span>
+  <div class="wrap">
+    <div class="date-line">2026年12月31日(木) 日本時間</div>
+    <div class="title">モーニング・マーケットブリーフ</div>
+    <span class="badge bear">地合い判定: やや弱気</span>
   </div>
 </header>
 
 <div class="wrap">
 
-<section>
-  <h2>📌 本日の見通し(要点)</h2>
-  <div class="lead">
-    <ul>
-      <li>前日の米国株は小幅安(ダウ▼0.05%、S&amp;P500▼0.34%、ナスダック▼0.61%)で様子見。一方、前営業日の日経平均は大幅高(+1.35%)で着地しており、本日は方向感の定まりにくい展開。</li>
-      <li>本日は東証「大納会」(年内最終取引日)で商いは閑散になりやすく、値動きが荒くなる可能性がある点に留意。</li>
-      <li>米国のキューバへの軍事行動に関する報道があり、地政学リスクがやや意識される状況(詳細・影響度は要確認)。米長期金利は高止まり〜上昇基調で、ドル円は円安方向に振れやすい地合い。</li>
-    </ul>
-    <div class="reasons">
-      <strong>判断根拠:</strong>
-      <ul>
-        <li>前日の米株3指数が小幅安、VIXは上昇との報道(ただし確度中程度の情報源)</li>
-        <li>日経平均は前営業日+808円の大幅高で過熱感に注意、大納会で薄商い予想</li>
-        <li>日銀が12月に37年ぶりとなる年3回目の利上げ(1.25%→1.50%)を決定、国内長期金利は上昇基調</li>
-        <li>米長期金利が財政赤字懸念・タームプレミアム上昇で高止まり、為替は円安圧力が残る</li>
-        <li>地政学リスク(米のキューバ軍事行動報道)の市場への影響度は現時点で見極めにくい</li>
-      </ul>
-    </div>
+<div class="updated">作成時刻: 2026年12月31日(木) 07:15頃 JST</div>
+
+<section class="card">
+  <h2><span class="num">1</span>本日の見通し(要点)</h2>
+  <ul class="lead-list">
+    <li>日本市場は12/30(水)の「大納会」で2026年の取引を終了。日経平均は61,060.46円(前日比+304.65円、+0.50%)、年間上昇率は+21.3%(上げ幅10,720.98円は過去最大)と4年連続上昇で越年した。TOPIXも3,981.45(年間+16.79%)と4年連続高。本日12/31~1/3は日本市場は休場で、次の立会は1/4(月)の「大発会」。</li>
+    <li>一方、米国株式市場は12/30(水)にハイテク株主導で全面安となり3日続落。ダウは493.43ドル安(-1.0%)の49,962.51ドル、S&amp;P500は61.96ポイント安(-0.84%)の7,331.44、ナスダック総合は206.51ポイント安(-0.83%)の24,729.82で引けた。S&amp;P500は12月に入って月間ベースでマイナスに転じ、4カ月連続の月間下落となる見通し。</li>
+    <li>日本市場が年末休場に入る直前の最後の情報として、米株の下げ足が加速している点は1/4の大発会に向けた重しとなり得る。米長期金利の高止まり(10年債5%台・30年債5.4%前後)やAI・半導体セクターの荒い値動きが続いており、年明けの取引再開時は慎重な見極めが必要。</li>
+  </ul>
+  <div class="reason-list" style="margin-top:12px;">
+    <strong style="color:var(--text);">判断根拠:</strong>
+    <ol class="reason-list">
+      <li>米国株は12/28(-0.11%)→12/29(-0.05%程度)→12/30(-1.0%)と下落幅が拡大しながら3日続落し、ハイテク株主導の全面安となった。S&amp;P500は12月の月間騰落率がマイナスに転じ4カ月連続の月間下落が見込まれる状況で、年明け後の地合いに懸念が残る。</li>
+      <li>日本市場は大納会(12/30)を記録的な年間上昇率(+21.3%)で終えたが、この終値が形成されたのは米国の大幅安(12/30)より前の時間帯であり、直近の最新の地合いを十分に織り込めていない可能性がある。</li>
+      <li>米長期金利は10年債が5%近辺、30年債が5.4%前後の高水準で高止まりしており、財政赤字拡大やタームプレミアム上昇を背景とした金利高がグロース株・ハイテク株の重しとなっている。</li>
+      <li>半導体株(SOX指数)は年間を通じてボラティリティが極めて高く(2026年は日中変動5%超が33営業日、2002年以来の荒さ)、対中半導体輸出規制を巡る不透明感も続いており、セクター発の波乱が警戒される。</li>
+      <li>AIを悪用したサイバー攻撃の急増(2026年の日本企業・自治体の被害公表件数は前年比2倍超の1,285件)など、新たなリスクテーマも意識され始めている。</li>
+      <li>他方、日銀は12/17~18会合で政策金利を1.5%程度へ利上げ(年3回目、37年ぶりの年3回利上げ)しており、円の先安観が後退すれば輸出関連株への追い風がやや弱まる可能性もある。</li>
+    </ol>
   </div>
 </section>
 
-<section>
-  <h2>🌙 夜間の日経平均先物</h2>
-  <div class="card">
-    <p style="margin:0;">12/29→12/30の夜間取引(CME/大阪ナイトセッション)の終値は<span class="unavailable">取得不可</span>でした。参考として、直近確認できた夜間取引終値は12/26時点で<strong>60,240円(前日比▼10円)</strong>です。前営業日(12/29)の日経平均現物終値は60,755.81円(+808.54円、+1.35%)。寄り付きは前日終値近辺〜やや強含みで始まる可能性があるが、大納会特有の薄商いで振れやすい点に注意(断定不可)。</p>
-    <p class="note-inline">出典: みんかぶ/株探系市況記事(12/26付、信頼度: 参考情報)</p>
-  </div>
+<section class="card">
+  <h2><span class="num">2</span>想定レンジ・注目セクター・リスク</h2>
+  <p><strong>想定レンジ:</strong> 本日12/31~1/3は日本市場が休場のため新規の寄り付きはない。次の取引再開となる1/4(大発会)の寄り付きを展望する材料としては、大納会(12/30)の現物終値61,060円と、その直前の大阪取引所夜間先物(12/29夜間、2027年3月限)の690円高・60,750円が直近の基準値となる。ただしその後の米国株の大幅安(12/30、ダウ-1.0%)はこの基準値形成後の動きであり未反映のため、1/4の寄り付きが大納会終値を下回る形でスタートする可能性も含め、現時点では断定できない。1/1~1/3の間に行われる米国市場(1/2のみ取引あり)の動向を踏まえて改めて確認が必要。</p>
+  <p><strong>注目セクター・テーマ:</strong> 海運・銀行など(大納会で物色された内需・景気敏感セクター)、半導体・AI関連(年間を通じてボラティリティが高く、押し目買いと利益確定売りが交錯)、米金利敏感のグロース株・ハイテク株(米長期金利の高止まりが重し)、為替敏感の輸出関連株(ドル円162円台の円安水準が支援材料)。</p>
+  <p><strong>本日のリスク要因:</strong></p>
+  <ul class="lead-list">
+    <li>米国株の3日続落・下げ幅拡大(12/30はダウ約500ドル安)が1/4の大発会に波及するリスク</li>
+    <li>米長期金利(10年債5%前後・30年債5.4%前後)の一段の上昇によるグロース株・レバレッジ商品への下押し圧力</li>
+    <li>対中半導体輸出規制を巡る摩擦再燃とSOX指数の荒い値動き継続のリスク</li>
+    <li>キューバ情勢を巡る地政学リスクの再燃(12月後半に米軍事行動を受け緊迫化)</li>
+    <li>AIを悪用したサイバー攻撃の急増という新たなテールリスク</li>
+    <li>VIX・SOX指数・米2年債/30年債・日本10年債/20年債・ドル円/ユーロ円・原油/金の12/29~12/30確定終値の一部は検索時点で確認できず<span class="tag">取得不可</span></li>
+  </ul>
 </section>
 
-<section>
-  <h2>📊 主要指標</h2>
+<section class="card">
+  <h2><span class="num">3</span>主要指標</h2>
   <div class="tiles">
     <div class="tile">
-      <div class="label">NYダウ(12/29終値)</div>
-      <div class="value">50,455.94</div>
-      <div class="chg down">▼25.98 (-0.05%)</div>
+      <div class="name">日経225先物(夜間、大阪取引所)</div>
+      <div class="val">60,750円</div>
+      <div class="chg up">▲690円(12/29夜間、2027年3月限)</div>
     </div>
     <div class="tile">
-      <div class="label">S&amp;P500(12/29終値)</div>
-      <div class="value">7,393.40</div>
-      <div class="chg down">▼25.57 (-0.34%)<span class="note-inline">速報値</span></div>
+      <div class="name">日経平均(大納会 12/30)</div>
+      <div class="val">61,060.46円</div>
+      <div class="chg up">▲304.65円(+0.50%) 年間+21.3%</div>
     </div>
     <div class="tile">
-      <div class="label">ナスダック総合(12/29)</div>
-      <div class="value">24,936.33</div>
-      <div class="chg down">▼154.30 (-0.61%)<span class="note-inline">速報値</span></div>
+      <div class="name">ダウ平均(12/30 NY終値)</div>
+      <div class="val">49,962.51</div>
+      <div class="chg down">▼493.43(-1.0%) 3日続落</div>
     </div>
     <div class="tile">
-      <div class="label">SOX指数</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/23: 9,831.27 (+1.75%)</div>
+      <div class="name">S&amp;P500(12/30 NY終値)</div>
+      <div class="val">7,331.44</div>
+      <div class="chg down">▼61.96(-0.84%) 12月は月間マイナス</div>
     </div>
     <div class="tile">
-      <div class="label">ドル円</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/23: 161.82円<span class="note-inline">一時162円台報道(未確定)</span></div>
+      <div class="name">ナスダック総合(12/30 NY終値)</div>
+      <div class="val">24,729.82</div>
+      <div class="chg down">▼206.51(-0.83%)</div>
     </div>
     <div class="tile">
-      <div class="label">米10年債利回り</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/24: 5.028%</div>
+      <div class="name">SOX半導体指数</div>
+      <div class="val">取得不可</div>
+      <div class="chg na">12/30確定終値は検索時点で確認できず(参考: 12/22時点約10,100、年初来高値6月14,500超)</div>
     </div>
     <div class="tile">
-      <div class="label">日本10年債利回り</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/11: 2.527%</div>
+      <div class="name">ドル円</div>
+      <div class="val">162円台</div>
+      <div class="chg na">12/28 NY終値162.73円が直近の確定値。12/29・12/30の確定値は取得不可</div>
     </div>
     <div class="tile">
-      <div class="label">WTI原油</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/27: 約99〜100ドル</div>
+      <div class="name">ユーロ円</div>
+      <div class="val">173円台</div>
+      <div class="chg na">12/28 NY終値173.40円が直近の確定値。12/29・12/30は取得不可</div>
     </div>
     <div class="tile">
-      <div class="label">金(COMEX)</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">参考12/24: 3,651.42ドル (+0.91%)</div>
+      <div class="name">米10年債利回り</div>
+      <div class="val">約5.0%</div>
+      <div class="chg flat">12/22時点5.02%、12/28参考値5.018%。12/30確定値は取得不可</div>
     </div>
     <div class="tile">
-      <div class="label">VIX指数</div>
-      <div class="value unavailable">取得不可(確定値)</div>
-      <div class="chg up">報道: 16.20 (+9.3%)<span class="note-inline">信頼度要確認</span></div>
+      <div class="name">日本10年国債(JGB)</div>
+      <div class="val">約2.6%台</div>
+      <div class="chg na">12/10時点2.635%が直近の確定値。12月末確定値は取得不可</div>
     </div>
     <div class="tile">
-      <div class="label">日経平均(前営業日)</div>
-      <div class="value up">60,755.81</div>
-      <div class="chg up">▲808.54 (+1.35%)</div>
+      <div class="name">WTI原油(NYMEX)</div>
+      <div class="val">80.21ドル</div>
+      <div class="chg down">▼0.08ドル(-0.10%、12/28終値)。12/29・12/30は取得不可</div>
     </div>
     <div class="tile">
-      <div class="label">ユーロ円</div>
-      <div class="value unavailable">取得不可</div>
-      <div class="chg flat">—</div>
+      <div class="name">金(ゴールド、COMEX)</div>
+      <div class="val">3,607.30ドル</div>
+      <div class="chg down">▼28.97ドル(-0.80%、12/28終値)。12/29・12/30は取得不可</div>
     </div>
   </div>
+  <p class="na-note" style="margin-top:12px;">※VIX指数、SOX指数・ドル円・ユーロ円・WTI原油・金の12/29~12/30確定終値、米10年債・日本10年国債の12月末確定値は、検索時点で確度の高い出典を確認できず「取得不可」としています。業務利用前に必ず端末等で最新値をご確認ください。</p>
+</section>
+
+<section class="card">
+  <h2><span class="num">4</span>金利セクション(日米長期金利)</h2>
   <div class="chart-wrap">
-    <canvas id="idxChart" height="200"></canvas>
+    <canvas id="yieldChart"></canvas>
   </div>
-  <div class="geo-note">
-    ⚠️ 米国によるキューバへの軍事行動に関する報道があり、前日のVIX上昇・為替変動の一因とされています(情報源の確度は中程度のため、業務利用前に一次情報での確認を推奨)。
+  <table style="margin-top:10px;">
+    <tr><th>指標</th><th class="num">水準</th><th>時点</th></tr>
+    <tr><td>米2年債</td><td class="num">4.85%</td><td>2026/12/22時点(直近確認分)。12月末確定値は取得不可</td></tr>
+    <tr><td>米10年債</td><td class="num">5.02%</td><td>2026/12/22終値(直近確認分、12/28参考値5.018%)</td></tr>
+    <tr><td>米30年債</td><td class="num">5.41%</td><td>2026/12/22時点(直近確認分)。12月末確定値は取得不可</td></tr>
+    <tr><td>日本10年債(JGB)</td><td class="num">2.635%</td><td>2026/12/10終値(直近確認分)。12月末確定値は取得不可</td></tr>
+    <tr><td>日本20年債(JGB)</td><td class="num">3.546%</td><td>2026/12/10終値(直近確認分)。12月末確定値は取得不可</td></tr>
+  </table>
+  <p class="na-note" style="margin-top:10px;">日銀は12/17~18の金融政策決定会合で、無担保コールレート(オーバーナイト物)の誘導目標を1.25%程度から1.5%程度へ引き上げることを7対2の賛成多数で決定(2026年中3回目の利上げ、年3回の利上げは1989年以来37年ぶり)。円安やAI関連需要を背景とした物価上振れリスクを警戒した判断で、今後も経済・物価・金融情勢次第で利上げを続ける方針とされる。米長期金利はインフレ再評価・財政赤字拡大・タームプレミアム上昇を背景に10年債5%前後・30年債5.4%前後の高水準で推移。12月末(12/29・12/30)の確定値は検索時点で確認できず取得不可。</p>
+</section>
+
+<section class="card">
+  <h2><span class="num">5</span>重要ニュース要約</h2>
+
+  <div class="news-item">
+    <div>日本市場は12/30、2026年最終立会となる「大納会」を迎えた。日経平均は前日比304円65銭高の61,060円46銭で取引を終え、年間上昇率は21.3%、上げ幅の10,720円98銭は過去最大を記録。4年連続の上昇で越年した。TOPIXも3,981.45(年間+16.79%)で4年連続高となった。</div>
+    <div class="src">出典: <a href="https://media.rakuten-sec.net/articles/-/54480" target="_blank">楽天証券</a> / <a href="https://www.gaitame.com/media/entry/2026/12/31/034032" target="_blank">外為どっとコム Market NEXT</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>12/30のNY株式市場はハイテク株主導で全面安となり3営業日続落。ダウ平均は493.43ドル安の49,962.51ドル(約1%安)、S&amp;P500は61.96ポイント安の7,331.44(0.84%安)、ナスダック総合は206.51ポイント安の24,729.82(0.83%安)で引けた。S&amp;P500は12月の月間騰落率がマイナスに転じ、4カ月連続の月間下落となる見通しが伝えられている。</div>
+    <div class="src">出典: <a href="https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html" target="_blank">CNBC</a> / <a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html" target="_blank">Yahoo Finance(AP配信)</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>前日12/29のNY株式市場も続落。ダウ平均は25.98ドル安の50,455.94ドル、ナスダック総合は24,936.33で引けた。キューバ情勢を巡る地政学リスク、AI関連規制強化への警戒、長期金利の上昇が重荷となったと報じられている。</div>
+    <div class="src">出典: <a href="https://www.zaikei.co.jp/article/20261230/884982.html" target="_blank">財経新聞</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>日本銀行は12/17~18の金融政策決定会合で、政策金利を0.25ポイント引き上げ1.5%程度とすることを7対2の賛成多数で決定。2026年中3回目の利上げとなり、年3回の利上げは37年ぶり。円安やAI関連需要を背景とした物価上振れリスクを警戒した判断。</div>
+    <div class="src">出典: <a href="https://www.dir.co.jp/report/research/economics/japan/20261218_026266.html" target="_blank">大和総研</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>米国の11月分雇用統計(12/4発表)は非農業部門雇用者数が前月比6,000人減少し、市場予想(+9万2,000人)に反してマイナスに転じ、過去2カ月分も下方修正された。平均時給は前月比0.2%増・前年同月比3.0%増と市場予想を下回った。</div>
+    <div class="src">出典: <a href="https://www.jetro.go.jp/biznews/2026/12/ce1889443df73f26.html" target="_blank">JETRO</a> / <a href="https://www.newsweekjapan.jp/articles/-/342320" target="_blank">Newsweek日本版(ロイター配信)</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>半導体関連のボラティリティが年間を通じて際立った1年だった。SOX(フィラデルフィア半導体指数)は2026年に日中変動率5%超の日が33営業日に達し、2002年以来最も荒い値動きとなったと報じられている。AI投資を巡る期待と警戒が交錯し、12月に入っても荒い値動きが続いている。</div>
+    <div class="src">出典: <a href="https://cryptobriefing.com/semiconductor-index-sox-volatility-highest-since-2002/" target="_blank">CryptoBriefing</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>AIを悪用したサイバー攻撃が急増している。2026年に日本企業・地方自治体が公表したサイバー攻撃被害件数は12月15日時点で1,285件に達し、前年の2倍超となった。トレンドマイクロは、AIの本格的な悪用が攻撃の高度化・急増の背景にあると分析している。</div>
+    <div class="src">出典: <a href="https://www.oanda.jp/lab-education/market_news/kn_2026122401001010/" target="_blank">OANDA(共同通信配信)</a></div>
+  </div>
+
+  <div class="news-item">
+    <div>半導体大手マイクロン・テクノロジー(12/17発表、2027会計年度Q1)は売上高636.1億ドルとアナリスト予想(約617億ドル)を上回る好決算。次期(Q2)売上高は過去最高となる680億ドルを見込むと発表し、自社株買い枠を360億ドル増額した。ただし発表前に株価が急騰していた反動で、発表後は時間外取引で一時4%近く下落した。</div>
+    <div class="src">出典: <a href="https://www.businessinsider.jp/article/2612-news-micron-just-blew-past-its-forecast-wall-street-still-wanted-more" target="_blank">Business Insider Japan</a> / <a href="https://www.tikr.com/ja/blog/micron-rises-4-as-oracles-earnings-beat-revives-ai-chip-trade-ahead-of-its-dec-17-report" target="_blank">TIKR</a></div>
+  </div>
+
+</section>
+
+<section class="card">
+  <h2><span class="num">6</span>決算サマリ</h2>
+  <table>
+    <tr><th>銘柄</th><th>市場</th><th>予想比</th><th>ガイダンス</th><th>株価反応</th></tr>
+    <tr>
+      <td>マイクロン・テクノロジー(MU)</td><td>米</td>
+      <td>上振れ(売上636.1億ドル、アナリスト予想約617億ドル比)</td>
+      <td>次期(Q2)売上高680億ドル(過去最高更新見込み)。自社株買い枠360億ドル増額</td>
+      <td>好決算も発表前の急騰の反動で時間外は一時▼4%近く(事前には7.24%高の859.81ドルまで買われていた)</td>
+    </tr>
+    <tr>
+      <td colspan="5" class="na-note">米大型株(時価総額上位)・日本の主力銘柄(日経225・TOPIX Core30)とも、この時期は決算の「閑散期」。米国の主要企業は10~12月期決算を2027年1月中旬以降(大手金融機関から順次)に発表予定で、日本の多くの主力企業(3月期決算)も次の本決算(10~12月期)発表は2027年1月下旬~2月が中心となる見込み。個別の確定スケジュールは検索時点で取得不可。</td>
+    </tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2><span class="num">7</span>米雇用統計</h2>
+  <div class="job-box">
+    <div class="job-row"><span>直近結果(2026年11月分・12/4発表)</span></div>
+    <div class="job-row"><span>非農業部門雇用者数</span><b>前月比▲6,000人(市場予想+9万2,000人に反してマイナスに転じ、過去2カ月分も下方修正)</b></div>
+    <div class="job-row"><span>失業率</span><b>やや低下(具体的な確定数値は検索時点で取得不可。直近は概ね4%前後で推移)</b></div>
+    <div class="job-row"><span>平均時給</span><b>前月比+0.2%、前年同月比+3.0%(いずれも市場予想を下回る)</b></div>
+    <div class="job-row"><span>次回発表(2026年12月分)</span><b>2027年1月8日(金)22:30頃(日本時間)。市場予想は検索時点で取得不可</b></div>
+  </div>
+  <p class="na-note" style="margin-top:10px;">11月分は雇用者数が市場予想に反してマイナスに転じ、労働市場の減速基調が意識されている。12月分の市場予想は発表直前に確定する見込みで、業務利用前に米労働省(BLS)の公式発表でご確認ください。</p>
+</section>
+
+<section class="card">
+  <h2><span class="num">8</span>今後の重要イベントカレンダー</h2>
+  <table>
+    <tr><th>日付</th><th>重要度</th><th>イベント</th><th>時刻(JST)</th></tr>
+    <tr><td>12/31(木)</td><td class="stars">★</td><td>日本市場は年末年始休場(1/3まで)。米国市場は大納会翌日も通常取引</td><td>-</td></tr>
+    <tr><td>1/1(金)</td><td class="stars">★</td><td>元日。日米とも市場休場</td><td>-</td></tr>
+    <tr><td>1/4(月)</td><td class="stars">★★</td><td>大発会(東証・大阪取引所、2027年最初の立会)</td><td>9:00頃</td></tr>
+    <tr><td>1/5(火)頃</td><td class="stars">★★</td><td>米ISM製造業景況指数(12月分)。発表日は推定で要確認</td><td>24:00頃(推定)</td></tr>
+    <tr><td>1/8(金)</td><td class="stars">★★★</td><td>米雇用統計(12月分、非農業部門雇用者数・失業率・平均時給)。日経225オプション1月限SQ算出日(第2金曜、推定)も重なる見込み</td><td>22:30頃</td></tr>
+    <tr><td>1/13(水)頃</td><td class="stars">★★★</td><td>米CPI(12月分、消費者物価指数)。日程は推定で要確認</td><td>22:30頃(推定)</td></tr>
+    <tr><td>1/14(木)頃</td><td class="stars">★★</td><td>米PPI(12月分、生産者物価指数)。日程は推定で要確認</td><td>22:30頃(推定)</td></tr>
+    <tr><td>1/22(金)</td><td class="stars">★★★</td><td>日銀金融政策決定会合結果公表(「経済・物価情勢の展望」展望レポート、総裁会見あり)</td><td>正午~午後(推定)</td></tr>
+    <tr><td>1/26(火)~27(水)</td><td class="stars">★★★</td><td>FOMC(米連邦公開市場委員会)。結果公表は1/27(水)19:00 UTC</td><td>1/28(木)4:00頃</td></tr>
+  </table>
+  <p class="na-note" style="margin-top:10px;">年末年始は日米とも休場が中心で新規の重要指標発表は少ない「閑散期」。米ISM製造業景況指数・米CPI/PPI(12月分)の正確な発表日時、日経225オプション1月限SQ算出日、各種市場予想コンセンサス、日本全国CPI(12月分)の発表日は検索時点で確度の高い出典を確認できず「取得不可」としています。確定日・予想値は利用前にBLS・FRB・日本銀行・財務省・日本取引所グループ等の公式サイトで必ずご確認ください。</p>
+</section>
+
+<section class="card tmf-card">
+  <h2><span class="num">9</span>米国ETF「$TMF」(Direxion Daily 20+ Year Treasury Bull 3X Shares)</h2>
+  <div class="tmf-grid">
+    <div class="tile">
+      <div class="name">直近確認できた終値(12/18時点)</div>
+      <div class="val">$28.77</div>
+      <div class="chg na">12/19~12/30の確定終値・前日比は検索時点で取得不可</div>
+    </div>
+    <div class="tile">
+      <div class="name">年初来・52週レンジ</div>
+      <div class="val">$24.52~$41.88</div>
+      <div class="chg down">年初来▼24.84%程度(直近確認分)</div>
+    </div>
+  </div>
+  <p><strong>米30年債利回りとの関係:</strong> TMFは残存20年超の米国債に3倍のレバレッジをかけてロングするETFで、長期金利が上昇(国債価格が下落)するとTMFは大きく下落し、長期金利が低下するとTMFは大きく上昇する、金利と逆方向に動く関係にあります。米30年債利回りは12月を通じて5.4%前後の高水準で推移しており、このような金利の高止まり局面ではTMFには上値の重い展開が続きやすいと考えられます。</p>
+  <p><strong>直近1カ月のおおまかな値動き:</strong> 12月に入り、TMFは12/1時点で28.05ドル(前日比▼4.82%)、12/3時点27.86ドル、12/10時点29.24ドルまで戻す場面もありましたが、直近確認できた12/18時点では28.77ドルと、概ね28~29ドル台でのもみ合いが続いています。年初来では約25%下落しており、2026年を通じた米長期金利の高止まり・上昇基調が重荷となった形です。52週レンジは24.52~41.88ドルです。12/19以降の確定値は検索時点で確認できず「取得不可」のため、業務利用の際は証券会社の端末等で最新の終値を直接ご確認ください。</p>
+  <div class="risk-note">
+    <strong>リスク注記:</strong> TMFは3倍レバレッジ型ETFのため、原資産(長期国債)のわずかな値動きでも価格変動が大きく拡大されます。日々のリバランスにより、ボラティリティの高い相場ではリターンの劣化(減価)が生じやすく、長期保有には適さない場合があります。保有を検討する際は短期的な戦術ポジションとしての利用を前提に、リスク許容度を十分確認してください。
   </div>
 </section>
 
-<section>
-  <h2>💹 長期金利セクション</h2>
-  <div class="card">
-    <table>
-      <tr><th>指標</th><th>水準</th><th>時点</th><th>方向性・要因</th></tr>
-      <tr><td>米10年債</td><td>5.028%</td><td>12/24</td><td>上昇基調。財政赤字懸念・タームプレミアム上昇</td></tr>
-      <tr><td>米30年債</td><td>5.28%</td><td>12/11</td><td>高水準で推移。2007年以来の高水準圏</td></tr>
-      <tr><td>日本10年債(JGB)</td><td>2.527%</td><td>12/11</td><td>上昇基調。日銀の利上げ継続観測</td></tr>
-      <tr><td>日本20年債(JGB)</td><td>3.645%</td><td>12/24</td><td>上昇基調。日銀の政策正常化を織り込み</td></tr>
-    </table>
-    <p style="margin:10px 0 0;font-size:13px;color:var(--sub);">
-      日銀は12/17〜18の金融政策決定会合で政策金利を1.25%→1.50%に引き上げ(賛成7反対2)。年内3回目の利上げは1989年(バブル期)以来37年ぶり。市場では2027年3月の追加利上げ観測も。米側は財政赤字やインフレ再燃リスクを背景にタームプレミアムが上昇しやすい局面。
-    </p>
-  </div>
-  <div class="chart-wrap">
-    <canvas id="rateChart" height="200"></canvas>
-  </div>
-</section>
-
-<section>
-  <h2>📰 重要ニュース要約</h2>
-  <div class="card">
-    <div class="news-item">
-      <div>米国によるキューバへの軍事行動が報じられ、12/29のNY市場心理に影響。市場は「ひとまず消化」との見方。</div>
-      <div class="src">出典: 株探マーケットニュース <a href="https://kabutan.jp/news/marketnews/?b=n202612300064" target="_blank" rel="noopener">kabutan.jp</a>(信頼度要確認)</div>
-    </div>
-    <div class="news-item">
-      <div>日銀、12/17〜18会合で政策金利を1.25%→1.50%に引き上げ。年3回の利上げは37年ぶり。植田総裁は追加調整の可能性を示唆。</div>
-      <div class="src">出典: NHKニュース、ダイヤモンド・オンライン</div>
-    </div>
-    <div class="news-item">
-      <div>米11月雇用統計は非農業部門雇用者数が▲6,000人と市場予想(+9万人)を大幅に下回る一方、失業率は4.0%に低下(労働参加率低下が主因)。</div>
-      <div class="src">出典: Fox Business、米労働省(BLS)</div>
-    </div>
-    <div class="news-item">
-      <div>Oracle(ORCL)は売上・EPSともに市場予想を上回る好決算。クラウド売上+80%超の高成長が続くも、通期売上見通しはコンセンサスをわずかに下回る。</div>
-      <div class="src">出典: stockanalysis.com</div>
-    </div>
-    <div class="news-item">
-      <div>Micron(MU)は売上・EPSで予想超えも、ガイダンスや利益率見通しへの懸念から時間外で約8%下落。</div>
-      <div class="src">出典: Newsquawk、市場報道まとめ</div>
-    </div>
-    <div class="news-item">
-      <div>Nike(NKE)は売上・EPSともに小幅な予想下振れ。通期ガイダンスも減収想定で時間外は約3%安。</div>
-      <div class="src">出典: 市場報道まとめ</div>
-    </div>
-    <div class="news-item">
-      <div>米長期金利(10年・30年)は財政赤字への懸念やタームプレミアム上昇を背景に高水準で推移。</div>
-      <div class="src">出典: みんかぶNY債券市況、Forbes Japan(WSJ引用)</div>
-    </div>
-    <div class="news-item">
-      <div>本日12/30は東証「大納会」(年内最終取引日)。年始の取引再開(大発会)は2027年1月4日。</div>
-      <div class="src">出典: JPX(日本取引所グループ)</div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>🏢 決算サマリ</h2>
-  <div class="card">
-    <table>
-      <tr><th>銘柄</th><th>市場</th><th>予想比</th><th>ガイダンス</th><th>株価反応</th></tr>
-      <tr><td>Oracle (ORCL)</td><td>米国</td><td>売上・EPS上振れ</td><td>Q3はやや強気、通期売上はコンセンサス僅かに下回る</td><td class="up">発表後大幅高(+3〜10%、報道差あり)</td></tr>
-      <tr><td>Micron (MU)</td><td>米国</td><td>売上・EPS上振れ</td><td>利益率見通しに懸念</td><td class="down">時間外▼約8.2%</td></tr>
-      <tr><td>Nike (NKE)</td><td>米国</td><td>売上・EPSやや下振れ</td><td>FY27売上▲7〜9%想定</td><td class="down">時間外▼約3%</td></tr>
-      <tr><td>Apple/MSFT/NVDA等 時価総額上位</td><td>米国</td><td colspan="3" class="unavailable">直近決算なし(次回: Apple/MSFT 2027年1月下旬、NVDA 2027年2月下旬目安)</td></tr>
-      <tr><td>トヨタ/ソニー/ファストリ等 主力銘柄</td><td>日本</td><td colspan="3" class="unavailable">直近決算なし(10〜12月期決算は例年2027年2月上旬に集中、端境期)</td></tr>
-    </table>
-  </div>
-</section>
-
-<section>
-  <h2>👷 米国雇用統計</h2>
-  <div class="card">
-    <p style="margin:0 0 8px;"><strong>直近結果(2026年11月分・発表日12/4)</strong></p>
-    <table>
-      <tr><td>非農業部門雇用者数</td><td class="down">▲6,000人(予想+9万人を大幅下振れ)</td></tr>
-      <tr><td>失業率</td><td>4.0%(前月4.1%から低下。労働参加率低下が主因)</td></tr>
-      <tr><td>平均時給</td><td>前月比+0.2%($38.10) / 前年比約+3.0%(参考値)</td></tr>
-    </table>
-    <p style="margin:10px 0 0;font-size:13px;color:var(--sub);">9・10月分は合計▲7.8万人の下方修正。「失業率低下」は労働市場の弱さを伴う点に注意。</p>
-    <p style="margin:10px 0 0;"><strong>次回発表:</strong> 2027年1月8日(金)22:30 JST(2026年12月分)。市場予想コンセンサスは<span class="unavailable">取得不可</span>。</p>
-    <p class="note-inline">出典: Fox Business、米労働省(BLS)スケジュール</p>
-  </div>
-</section>
-
-<section>
-  <h2>📅 今後の重要イベントカレンダー</h2>
-  <div class="card">
-    <table>
-      <tr><th>日付</th><th>イベント</th><th>重要度</th><th>時刻(JST)</th></tr>
-      <tr><td>12/30(水・本日)</td><td>東証「大納会」</td><td class="stars">★★☆</td><td>15:30-15:50</td></tr>
-      <tr><td>12/31(木)</td><td>FOMC議事要旨公表(12/8-9分)</td><td class="stars">★★☆</td><td>4:00頃</td></tr>
-      <tr><td>1/1(金)</td><td>米国・日本市場休場(元日)</td><td class="stars">★☆☆</td><td>終日</td></tr>
-      <tr><td>1/4(月)</td><td>東証「大発会」</td><td class="stars">★★☆</td><td>午前</td></tr>
-      <tr><td>1/5(火)</td><td>米ISM製造業景況指数(12月分)/ 日本国債10年入札</td><td class="stars">★★☆</td><td>未確定(23:00頃目安)</td></tr>
-      <tr><td>1/6(水)</td><td>米ISM非製造業景況指数(12月分)</td><td class="stars">★★☆</td><td>未確定</td></tr>
-      <tr><td>1/7(木)</td><td>日本国債30年入札</td><td class="stars">★☆☆</td><td>—</td></tr>
-      <tr><td>1/8(金)</td><td>米雇用統計(12月分)/ 日経225オプションSQ(推定)</td><td class="stars">★★★</td><td>22:30</td></tr>
-      <tr><td>1/12(火)</td><td>米10年国債入札</td><td class="stars">★☆☆</td><td>—</td></tr>
-      <tr><td>1/13(水)</td><td>米CPI(12月分)/ 米30年国債入札 / 日本国債5年入札</td><td class="stars">★★★</td><td>22:30</td></tr>
-      <tr><td>1/14(木)</td><td>米PPI(12月分、日程未確定)/ 米主要銀行決算シーズン開始(JPM等予定)</td><td class="stars">★★☆</td><td>未確定</td></tr>
-      <tr><td>1/15(金)</td><td>米小売売上高(12月分、日程未確定)</td><td class="stars">★★★</td><td>未確定(22:30目安)</td></tr>
-      <tr><td>1/18(月)</td><td>米国市場休場(MLK Day)</td><td class="stars">★☆☆</td><td>終日</td></tr>
-      <tr><td>1/21-22(木金)</td><td>日銀金融政策決定会合 + 展望レポート(次回会合・参考)</td><td class="stars">★★★</td><td>—</td></tr>
-      <tr><td>1/26-27(火水)</td><td>FOMC(次回会合・参考)</td><td class="stars">★★★</td><td>—</td></tr>
-    </table>
-    <p style="margin:10px 0 0;font-size:12px;color:var(--sub);">ISM・PPI・小売売上高の正確な発表日は一部情報源で未確定。SQ日程は推定値。業務利用前に各種端末・公式カレンダーでの確認を推奨します。</p>
-  </div>
-</section>
-
-<section>
-  <div class="tmf-card">
-    <h2>💰 米国ETF「TMF」(Direxion Daily 20+ Year Treasury Bull 3X)</h2>
-    <div class="tmf-price unavailable">本日終値: 取得不可</div>
-    <p style="margin:6px 0 0;font-size:14px;">直近の確定終値: <strong>28.93ドル</strong>(12/17時点、前日29.79ドルから下落)。52週レンジ: 24.52〜41.88ドル。</p>
-    <p style="margin:10px 0 0;font-size:14px;">
-      <strong>直近1ヶ月の値動き:</strong> 11月末(29.47ドル)から12月中旬にかけて29ドル前後で推移した後、12月後半にかけてやや軟調(下落方向)。米長期金利の高止まり・上昇基調と整合的な値動きとみられます。
-    </p>
-    <p style="margin:10px 0 0;font-size:14px;">
-      <strong>米30年債利回りとの関係性:</strong> TMFは米国債(残存20年超)を3倍レバレッジでロングするETFのため、長期金利が上昇する(=債券価格が下落する)局面ではTMFはそれを上回る率で下落しやすく、金利が低下する局面では逆に大きく上昇しやすい、逆相関的な値動きをする構造です。
-    </p>
-    <div class="tmf-risk">
-      ⚠️ TMFは3倍レバレッジ型ETFのためボラティリティが非常に大きく、金利の方向性が予想と反した場合の値動きも急激です。レバレッジ型ETFは減価(ボラティリティ・ドラッグ)の影響を受けやすく、長期保有・バイ&ホールドには適さない場合がある点に十分ご留意ください。
-    </div>
-  </div>
-</section>
-
-<section class="disclaimer">
-  本資料は公開情報の整理であり投資助言ではありません。数値は速報ベースのため、業務利用前に各種端末等で確認してください。レバレッジETFは長期投資には適さない場合があります。
-  <div class="sources">
-    <strong>主な出典:</strong>
-    Yahoo!ニュース(共同通信)、株探マーケットニュース、OANDAラボ、みんかぶ、NHKニュース、ダイヤモンド・オンライン、Fox Business、米労働省(BLS)、stockanalysis.com、Newsquawk、Investing.com、Seeking Alpha、JPX(日本取引所グループ)、財務省、日本銀行、FRB、Forbes Japan 等。一部項目は情報源の確度が中程度、または検索時点で確認不可(取得不可)である旨を本文中に明記しています。
-  </div>
-</section>
+<footer>
+  <p><strong>免責事項:</strong> 本資料は公開情報の整理であり投資助言ではありません。数値は速報ベースのため、業務利用前に各種端末等で確認してください。レバレッジETFは長期投資には適さない場合があります。また、検索時点で確度の高い出典を確認できなかった項目は「取得不可」と明記しており、推測による数値の補完は行っていません。</p>
+  <p><strong>主な出典一覧:</strong></p>
+  <ul class="src-list">
+    <li>楽天証券(media.rakuten-sec.net)、外為どっとコム Market NEXT(gaitame.com)(大納会・2026年日本株市況)</li>
+    <li>CNBC(cnbc.com)、Yahoo Finance/AP(finance.yahoo.com)、財経新聞(zaikei.co.jp)(NY株式市場・米国株動向)</li>
+    <li>大和総研(dir.co.jp)、JETRO(jetro.go.jp)、Newsweek日本版/ロイター(newsweekjapan.jp)(日銀金融政策・米雇用統計)</li>
+    <li>CryptoBriefing(cryptobriefing.com)(SOX指数ボラティリティ)、OANDA/共同通信(oanda.jp)(サイバー攻撃動向)</li>
+    <li>Business Insider Japan、TIKR(tikr.com)(マイクロン決算)</li>
+    <li>財務省(mof.go.jp)、みんかぶ(minkabu.jp)、みんかぶFX/為替(fx.minkabu.jp)(日本国債利回り・為替)</li>
+    <li>日本銀行(boj.or.jp)、thriveinmarkets.com、simianx.ai(日銀会合・FOMC・米雇用統計日程)</li>
+    <li>Direxion公式サイト(direxion.com)、ベンジンガ(benzinga.com)(TMF ETF基準価額)</li>
+  </ul>
+</footer>
 
 </div>
 
 <script>
-const upColor = '#ff5252';
-const downColor = '#4da6ff';
-const flatColor = '#9aa1ad';
-
-const idxCtx = document.getElementById('idxChart');
-new Chart(idxCtx, {
-  type: 'bar',
-  data: {
-    labels: ['NYダウ', 'S&P500', 'ナスダック', '日経平均(前営業日)'],
-    datasets: [{
-      label: '前日比(%)',
-      data: [-0.05, -0.34, -0.61, 1.35],
-      backgroundColor: [downColor, downColor, downColor, upColor],
-      borderRadius: 6
-    }]
-  },
-  options: {
-    responsive: true,
-    plugins: { legend: { display: false }, title: { display: true, text: '主要指数 前日比(%)', color: '#f0f1f3' } },
-    scales: {
-      x: { ticks: { color: '#9aa1ad' }, grid: { color: '#2c313c' } },
-      y: { ticks: { color: '#9aa1ad' }, grid: { color: '#2c313c' } }
-    }
-  }
-});
-
-const rateCtx = document.getElementById('rateChart');
-new Chart(rateCtx, {
-  type: 'bar',
-  data: {
-    labels: ['米10年債\n(12/24)', '米30年債\n(12/11)', '日10年債\n(12/11)', '日20年債\n(12/24)'],
-    datasets: [{
-      label: '利回り(%)',
-      data: [5.028, 5.28, 2.527, 3.645],
-      backgroundColor: ['#ffb020', '#ffb020', '#6ee7b7', '#6ee7b7'],
-      borderRadius: 6
-    }]
-  },
-  options: {
-    responsive: true,
-    plugins: { legend: { display: false }, title: { display: true, text: '日米長期金利の水準(%)', color: '#f0f1f3' } },
-    scales: {
-      x: { ticks: { color: '#9aa1ad' }, grid: { color: '#2c313c' } },
-      y: { ticks: { color: '#9aa1ad' }, grid: { color: '#2c313c' } }
-    }
-  }
-});
+(function(){
+  try{
+    var ctx = document.getElementById('yieldChart');
+    if(!ctx) return;
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['米2年債', '米10年債', '米30年債', '日本10年債', '日本20年債'],
+        datasets: [{
+          label: '利回り(%) ※直近確認分(本文の時点を参照、12月末確定値は一部取得不可)',
+          data: [4.85, 5.02, 5.41, 2.635, 3.546],
+          backgroundColor: ['#4f8cff','#4f8cff','#4f8cff','#e6b64c','#e6b64c'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(150,160,190,0.15)' }, ticks: { color: '#9aa7c2' } },
+          x: { grid: { display: false }, ticks: { color: '#9aa7c2' } }
+        }
+      }
+    });
+  }catch(e){ /* chart optional */ }
+})();
 </script>
+
 </body>
 </html>
